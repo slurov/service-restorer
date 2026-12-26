@@ -1,0 +1,8 @@
+# Без преобразований, иначе не сойдётся SHA256 из README.
+*.ps1 -text
+*.png binary
+
+*.md text eol=lf
+LICENSE text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
