@@ -67,11 +67,13 @@
 
 **Ругается антивирус.** Скрипт меняет службы и просит права администратора, антивирусам такое не нравится. Защиту не отключай, лучше сверь хеш файла, как это сделать, написано ниже.
 
-**Хочу запустить скачанный файл.** Открой `cmd` в папке с ним и вставь:
+**Хочу запустить скачанный файл.** Эта команда нужна, только если `fix.ps1` уже лежит в «Загрузках». Для обычного запуска бери команду из [начала](#как-пользоваться), она скачает всё сама.
 
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Set-Variable restorer (Get-Content .\fix.ps1 -Raw -Encoding UTF8); Invoke-Expression (Get-Variable restorer -ValueOnly)"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Set-Variable restorer (Get-Content ~\Downloads\fix.ps1 -Raw -Encoding UTF8); Invoke-Expression (Get-Variable restorer -ValueOnly)"
 ```
+
+Если пишет `Cannot find path` или «Не удается найти путь», файла в «Загрузках» нет.
 
 Двойной клик и `-File` не сработают: PowerShell 5.1 прочитает файл в системной кодировке и сломается на русских буквах.
 
@@ -79,11 +81,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "Set-Variable restorer (G
 
 Команда запускает код из интернета с правами администратора, так что проверить его не лишнее. Весь код лежит в одном файле, [fix.ps1](fix.ps1). Сам он ничего не скачивает и не отправляет. Что именно он меняет в системе, расписано в [docs/security-review.md](docs/security-review.md).
 
-Чтобы сверить хеш, выполни в `cmd`:
+Чтобы сверить хеш, выполни в `cmd`. Первая команда скачает файл в «Загрузки», вторая посчитает хеш:
 
 ```
-curl -LO https://raw.githubusercontent.com/slurov/service-restorer/v1.1.0/fix.ps1
-certutil -hashfile fix.ps1 SHA256
+curl -Lo "%USERPROFILE%\Downloads\fix.ps1" https://raw.githubusercontent.com/slurov/service-restorer/v1.1.0/fix.ps1
+certutil -hashfile "%USERPROFILE%\Downloads\fix.ps1" SHA256
 ```
 
 Для v1.1.0 должно получиться:
