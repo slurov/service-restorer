@@ -96,6 +96,10 @@ b6f3da641835a6dfc8340745b5c1596ce619efd3a30b2d1967ccc25260aa1254
 
 В ссылке стоит номер версии, а не `main`, чтобы команда всегда запускала один и тот же код.
 
-## Лицензия
+## Автор
 
-[MIT](LICENSE). Баги и предложения пиши в [issues](https://github.com/slurov/service-restorer/issues).
+@slurov
+
+Нашёл баг или есть идея, пиши мне в [Telegram](https://t.me/slurov) или в Discord. Ник везде один: `@slurov`.
+
+Лицензия [MIT](LICENSE).
